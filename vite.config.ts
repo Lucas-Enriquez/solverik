@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [svelte()],
+  // Rutas relativas: el mismo build anda en la raíz y en GitHub Pages, que lo sirve en /solverik/.
+  base: './',
   worker: { format: 'es' },
   // cubing.js levanta su propio worker con una URL relativa; el pre-bundle la rompe.
   optimizeDeps: { exclude: ['cubing'] },

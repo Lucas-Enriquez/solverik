@@ -9,6 +9,8 @@ Mostrale un cubo de Rubik 3x3 o un Mirror a la webcam y te marca cada giro con f
 mismo, en vivo: cuando ve que lo hiciste pasa al siguiente, y si te equivocás te dice cómo volver. Todo
 corre en el navegador; el video no sale de la máquina.
 
+**Probalo en https://lucas-enriquez.github.io/solverik/**, también desde el celular.
+
 ```sh
 pnpm install
 pnpm dev          # http://localhost:5173
@@ -18,8 +20,8 @@ pnpm check        # tipos y lint
 pnpm build        # sitio estático en dist/
 ```
 
-La cámara solo funciona en `localhost` o por `https`. Para probar desde el celular hace falta
-publicar `dist/` o usar un túnel con https.
+La cámara solo funciona en `localhost` o por `https`. Cada push a `main` pasa los chequeos y los
+tests y publica `dist/` en GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Cómo funciona
 
