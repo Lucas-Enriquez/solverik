@@ -1,0 +1,143 @@
+/*
+ * Los únicos colores son los seis del cubo, y siempre significan algo: una cara o una pieza. En
+ * un Mirror, que no tiene, son seis grises: más claro cuanto más sobresale (los pone App.svelte).
+ * El resto es tinta (el plástico), papel y el gris del escenario. El papel es blanco puro a
+ * propósito: mientras se escanea, la pantalla ilumina el cubo y cualquier tinte lo mancharía.
+ */
+:root {
+  --ink: #15181b;
+  --ink-soft: #5a6168;
+  --paper: #fff;
+  --stage: #d3d8db;
+  --empty: #3a4045;
+
+  --c0: #ffffff;
+  --c1: #c8102e;
+  --c2: #00843d;
+  --c3: #ffd100;
+  --c4: #ff6a13;
+  --c5: #0051ba;
+  /* Texto legible sobre cada uno. */
+  --on0: var(--ink);
+  --on1: #fff;
+  --on2: #fff;
+  --on3: var(--ink);
+  --on4: var(--ink);
+  --on5: #fff;
+
+  --gutter: clamp(20px, 3vw, 44px);
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: light;
+  font-family: "Archivo Variable", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  height: 100dvh;
+}
+
+h1,
+h2 {
+  font-size: clamp(1.9rem, 1.2rem + 2vw, 3.1rem);
+  font-weight: 720;
+  font-stretch: 112%;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  max-width: 38ch;
+  text-wrap: pretty;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.primary {
+  padding: 0.85em 1.35em;
+  border-radius: 7px;
+  color: var(--paper);
+  background: var(--ink);
+  font-weight: 640;
+}
+
+.primary:focus-visible {
+  outline-color: var(--ink);
+}
+
+.primary:hover {
+  background: #2c3237;
+}
+
+.primary:disabled {
+  color: var(--ink-soft);
+  background: #e4e7e9;
+  cursor: not-allowed;
+}
+
+.quiet {
+  padding: 0.85em 0;
+  font-weight: 560;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+}
+
+.quiet:hover {
+  text-decoration-thickness: 3px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.5rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
