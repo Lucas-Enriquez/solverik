@@ -1,4 +1,9 @@
-# Solverik
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo.svg" alt="Solverik" width="320">
+  </picture>
+</h1>
 
 Mostrale un cubo de Rubik 3x3 o un Mirror a la webcam y te marca cada giro con flechas sobre el cubo
 mismo, en vivo: cuando ve que lo hiciste pasa al siguiente, y si te equivocás te dice cómo volver. Todo
